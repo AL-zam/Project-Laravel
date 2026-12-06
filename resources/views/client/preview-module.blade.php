@@ -9,7 +9,7 @@
         <div>
             <span class="eyebrow">HALAMAN MODUL</span>
             <h1>{{ $module['label'] }}</h1>
-            <p>{{ $module['description'] }}</p>
+           <p>{{ $module['description'] ?? 'Informasi modul belum tersedia.' }}</p>
         </div>
     </div>
 
@@ -21,11 +21,11 @@
         <div class="meta-grid">
             <div>
                 <span>Penanggung jawab modul</span>
-                <strong>{{ $module['owner'] }}</strong>
+                <strong>{{ $module['owner'] ?? 'Belum ditentukan' }}</strong>
             </div>
             <div>
                 <span>Sumber data yang direncanakan</span>
-                <strong>{{ $module['source'] }}</strong>
+                <strong>{{ $module['source'] ?? 'Belum terhubung' }}</strong>
             </div>
         </div>
 

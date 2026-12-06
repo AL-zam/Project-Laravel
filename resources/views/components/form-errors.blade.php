@@ -1,1 +1,12 @@
-{{-- SIP-IB | PIC: Anggota 1 | Lingkup: Wajib | Isi implementasi oleh PIC --}}
+
+@if ($errors->any())
+    <div class="form-errors" role="alert">
+        <strong>Terjadi kesalahan:</strong>
+
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif

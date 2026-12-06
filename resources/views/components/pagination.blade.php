@@ -1,1 +1,10 @@
-{{-- SIP-IB | PIC: Anggota 1 | Lingkup: Wajib | Isi implementasi oleh PIC --}}
+
+@props([
+    'paginator',
+])
+
+@if ($paginator && $paginator->hasPages())
+    <div class="pagination-wrapper">
+        {{ $paginator->onEachSide(1)->links() }}
+    </div>
+@endif

@@ -1,19 +1,22 @@
-{{-- SIP-IB | PIC: Anggota 1 | Lingkup: Wajib | Isi implementasi oleh PIC --}}
+
+{{-- SIP-IB | PIC: Anggota 1 | Layout utama aplikasi --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ $title ?? config('app.name') }}</title>
+    <title>{{ $title ?? config('app.name', 'SIP-IB') }}</title>
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-        @livewireStyles
-    </head>
-    <body>
+    @livewireStyles
+</head>
+<body class="sipib-body">
+    <main class="app-main">
         {{ $slot }}
+    </main>
 
-        @livewireScripts
-    </body>
+    @livewireScripts
+</body>
 </html>
