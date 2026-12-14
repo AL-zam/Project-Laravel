@@ -1,59 +1,94 @@
-<!-- SIP-IB | PIC: Anggota 1 & 4 | Lingkup: Wajib | Isi implementasi oleh PIC -->
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIP-IB — Sistem Informasi Pengelolaan Inventaris Barang Multi-Tenant
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **modular monolith** berbasis **Laravel** untuk mengelola inventaris barang banyak client dalam satu instans aplikasi dan satu database MySQL (`sip_ib_multi_client`) dengan isolasi data berbasis `client_id`.
 
-## About Laravel
+Acuan kebutuhan: `SRS-SIPIB-MT-001` Versi 1.2 (26 Functional Requirements, 30 Test Cases).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Prasyarat Sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **PHP** ≥ 8.2 (ekstensi `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `fileinfo`, `bcmath`)
+- **Composer** ≥ 2.x
+- **Node.js** ≥ 18.x & **npm**
+- **MySQL** ≥ 8.0.16 atau **MariaDB** (disarankan MySQL 8.0/8.4 dengan engine InnoDB)
+- **Git**
 
-## Learning Laravel
+Untuk langkah detail khusus Windows (Laragon/XAMPP & PowerShell), lihat [docs/setup/INSTALL_WINDOWS.md](docs/setup/INSTALL_WINDOWS.md).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Langkah Instalasi (Fresh Clone)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+1. **Clone repository & masuk ke folder proyek:**
+   ```powershell
+   git clone https://github.com/AL-zam/Project-Laravel.git
+   cd Project-Laravel
+   ```
 
-## Agentic Development
+2. **Install dependensi PHP dan JavaScript:**
+   ```powershell
+   composer install
+   npm install
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. **Siapkan file lingkungan `.env`:**
+   ```powershell
+   Copy-Item .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` dengan MySQL lokal kamu. **Jangan pernah meng-commit `.env` ke Git.**
 
-```bash
-composer require laravel/boost --dev
+4. **Buat database kosong di MySQL:**
+   ```sql
+   CREATE DATABASE IF NOT EXISTS sip_ib_multi_client
+     CHARACTER SET utf8mb4
+     COLLATE utf8mb4_unicode_ci;
+   ```
 
-php artisan boost:install
+5. **Jalankan migration dan seeder** *(setelah fondasi migration & seeder tersedia)*:
+   ```powershell
+   php artisan migrate --seed
+   ```
+
+   > **PERINGATAN PENTING:** Jangan menjalankan `php artisan migrate:fresh` pada database yang sudah berisi data penting/produksi karena perintah tersebut akan **menghapus seluruh tabel dan isinya**. Gunakan `migrate:fresh --seed` hanya pada database latihan/pengujian lokal.
+
+---
+
+## Menjalankan Aplikasi
+
+Buka **2 terminal** di folder root proyek:
+
+1. **Terminal 1 — Server Laravel:**
+   ```powershell
+   php artisan serve
+   ```
+2. **Terminal 2 — Asset bundler Vite (Tailwind/JS):**
+   ```powershell
+   npm run dev
+   ```
+
+Buka aplikasi di browser: `http://127.0.0.1:8000`
+
+Untuk build produksi atau sebelum menjalankan automated test:
+```powershell
+npm run build
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Pemecahan Masalah Umum
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **Error `No application encryption key has been specified`**: jalankan `php artisan key:generate`.
+- **Error koneksi database / `Unknown database 'sip_ib_multi_client'`**: pastikan service MySQL aktif dan database `sip_ib_multi_client` sudah dibuat.
+- **Perubahan `.env` tidak langsung terbaca**: jalankan `php artisan config:clear`.
+- **Tampilan CSS/JS tidak muncul**: pastikan `npm run dev` sedang berjalan atau jalankan `npm run build`.
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Struktur Dokumentasi Proyek
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- [docs/setup/INSTALL_WINDOWS.md](docs/setup/INSTALL_WINDOWS.md) — Panduan instalasi khusus Windows
+- [docs/FILE_OWNERSHIP.csv](docs/FILE_OWNERSHIP.csv) — Peta kepemilikan file proyek
+- [docs/PEMBAGIAN_KERJA_O1_DAN_O3.md](docs/PEMBAGIAN_KERJA_O1_DAN_O3.md) — Pembagian kerja tim
