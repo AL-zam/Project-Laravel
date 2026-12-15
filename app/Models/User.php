@@ -3,25 +3,21 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use HasFactory;
+    use Notifiable;
 
-    /** SIP-IB menyimpan akun pada tb_users, bukan tabel users bawaan Laravel. */
     protected $table = 'tb_users';
 
-    protected $primaryKey = 'id';
-
     protected $fillable = [
-        'client_id',
-        'role',
         'name',
         'email',
         'password',
-        'status',
     ];
 
     protected $hidden = [
@@ -33,5 +29,25 @@ class User extends Authenticatable
         return [
             'password' => 'hashed',
         ];
+    }
+
+    public function client()
+    {
+        return $this->belongsTo(Client::class, 'client_id');
+    }
+
+    public function stockTransactions()
+    {
+        return $this->hasMany(StockTransaction::class, 'user_id');
+    }
+
+    public function stockOpnames()
+    {
+        return $this->hasMany(StockOpname::class, 'user_id');
+    }
+
+    public function auditLogs()
+    {
+        return $this->hasMany(AuditLog::class, 'user_id');
     }
 }

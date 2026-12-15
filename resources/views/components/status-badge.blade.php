@@ -1,20 +1,25 @@
+
 @props([
-    'status' => 'AKTIF',
+    'status' => 'aktif',
 ])
 
 @php
-    $normalized = is_bool($status)
-        ? ($status ? 'AKTIF' : 'NONAKTIF')
-        : strtoupper(trim((string) $status));
+    $status = strtolower($status);
 
-    $isActive = in_array($normalized, ['AKTIF', 'ACTIVE', '1', 'TRUE'], true);
+    $classes = [
+        'aktif' => 'badge-active',
+        'active' => 'badge-active',
+        'nonaktif' => 'badge-inactive',
+        'inactive' => 'badge-inactive',
+        'pending' => 'badge-pending',
+        'menunggu' => 'badge-pending',
+        'ditolak' => 'badge-rejected',
+        'rejected' => 'badge-rejected',
+    ];
+
+    $class = $classes[$status] ?? 'badge-default';
 @endphp
 
-<span {{ $attributes->merge([
-    'class' => 'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ' .
-        ($isActive
-            ? 'bg-emerald-100 text-emerald-800 ring-1 ring-inset ring-emerald-600/20'
-            : 'bg-slate-200 text-slate-700 ring-1 ring-inset ring-slate-500/20'),
-]) }}>
-    {{ $isActive ? 'Aktif' : 'Nonaktif' }}
+<span class="status-badge {{ $class }}">
+    {{ ucfirst($status) }}
 </span>

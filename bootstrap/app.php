@@ -1,6 +1,9 @@
 <?php
-// SIP-IB | PIC: Anggota 4 | Lingkup: Wajib | Isi implementasi oleh PIC
 
+use App\Http\Middleware\EnsureClientIsActive;
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\EnsureUserRole;
+use App\Http\Middleware\SetClientContext;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -14,7 +17,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'user.active' => EnsureUserIsActive::class,
+            'client.active' => EnsureClientIsActive::class,
+            'role' => EnsureUserRole::class,
+            'client.context' => SetClientContext::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
