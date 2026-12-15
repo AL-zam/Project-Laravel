@@ -1,46 +1,44 @@
 <?php
-// SIP-IB | PIC: Anggota 4 | Lingkup: Wajib | Isi implementasi oleh PIC
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
+use App\Models\Client;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
-/**
- * @extends Factory<User>
- */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+    protected $model = User::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
+    protected static ?string $password = null;
+
     public function definition(): array
     {
         return [
+            'client_id' => Client::factory(),
+            'role' => UserRole::ADMIN_CLIENT->value,
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'status' => 'Aktif',
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function platformAdmin(): static
     {
         return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+            'client_id' => null,
+            'role' => UserRole::PLATFORM_ADMIN->value,
+        ]);
+    }
+
+    public function forClient(int $clientId): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'client_id' => $clientId,
+            'role' => UserRole::ADMIN_CLIENT->value,
         ]);
     }
 }

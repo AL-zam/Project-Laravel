@@ -1,3 +1,14 @@
 <?php
 
-// SIP-IB | PIC: Anggota 2 & 4 | Lingkup: Wajib | Isi implementasi oleh PIC
+namespace App\Enums;
+
+enum UserRole: string
+{
+    case PLATFORM_ADMIN = 'Admin Platform';
+    case ADMIN_CLIENT = 'Admin Client';
+
+    public function label(): string
+    {
+        return $this->value;
+    }
+}
