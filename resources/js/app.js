@@ -1,5 +1,5 @@
+import './stock-opname';
 
-// TAHAP 1 SIP-IB | PIC: Anggota 1. Echo hanya diaktifkan jika Reverb dikonfigurasi.
 if (import.meta.env.VITE_REVERB_APP_KEY) {
     import('./echo');
 }

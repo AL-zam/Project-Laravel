@@ -1,27 +1,101 @@
 
 @extends('layouts.client')
 
-@section('title', 'Stok Opname')
+@section('title', 'Stock Opname')
 
 @section('content')
 <div class="page-heading">
-    <div><span class="eyebrow">INVENTARIS</span><h1>Stok Opname</h1><p>Kelola pemeriksaan fisik persediaan barang.</p></div>
-    <a href="{{ url('/preview/client/inventory/opnames/create') }}" class="button button-primary">+ Buat Stok Opname</a>
+    <div>
+        <span class="eyebrow">INVENTARIS</span>
+        <h1>Stock Opname</h1>
+        <p>Cocokkan saldo stok sistem dengan hasil perhitungan fisik gudang.</p>
+    </div>
+    <a href="{{ route('client.inventory.opnames.create') }}" class="button button-primary">+ Buat Stock Opname</a>
 </div>
 
-<div class="notice">Data berikut merupakan contoh dan belum terhubung ke database.</div>
+<x-flash-message />
+<x-flash-message type="error" />
 
 <section class="panel">
-    <div class="panel-heading"><div><h2>Daftar Stok Opname</h2><p>Riwayat pemeriksaan persediaan.</p></div><span class="tag">3 Contoh Pemeriksaan</span></div>
+    <div class="panel-heading">
+        <div>
+            <h2>Daftar Stock Opname</h2>
+            <p>Konfirmasi opname otomatis membukukan selisih sebagai transaksi penyesuaian stok.</p>
+        </div>
+        <span class="tag">{{ $opnames->total() }} Dokumen</span>
+    </div>
+
+    <form method="GET" action="{{ route('client.inventory.opnames.index') }}" class="filter-bar">
+        <select name="warehouse_id" class="form-control">
+            <option value="">Semua Gudang</option>
+            @foreach ($warehouses as $warehouse)
+                <option value="{{ $warehouse->id }}" @selected($filters['warehouse_id'] === $warehouse->id)>
+                    {{ $warehouse->code }} — {{ $warehouse->name }}
+                </option>
+            @endforeach
+        </select>
+
+        <select name="status" class="form-control">
+            <option value="">Semua Status</option>
+            <option value="draft" @selected($filters['status'] === 'draft')>Draf</option>
+            <option value="confirmed" @selected($filters['status'] === 'confirmed')>Terkonfirmasi</option>
+            <option value="cancelled" @selected($filters['status'] === 'cancelled')>Dibatalkan</option>
+        </select>
+
+        <button type="submit" class="button button-primary">Filter</button>
+
+        @if ($filters['warehouse_id'] !== null || $filters['status'] !== '')
+            <a href="{{ route('client.inventory.opnames.index') }}" class="button button-quiet">Reset</a>
+        @endif
+    </form>
+
     <div class="table-scroll">
         <table class="data-table">
-            <thead><tr><th>No.</th><th>Kode Opname</th><th>Tanggal</th><th>Gudang</th><th>Jumlah Barang</th><th>Status</th><th>Aksi</th></tr></thead>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Kode Opname</th>
+                    <th>Tanggal</th>
+                    <th>Gudang</th>
+                    <th>Jumlah Barang</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
             <tbody>
-                <tr><td>1</td><td>OPN-001</td><td>01/12/2026</td><td>Gudang Utama</td><td>25</td><td><span class="tag">Selesai</span></td><td><a class="text-link" href="{{ url('/preview/client/inventory/opnames/show') }}">Detail</a> | <a class="text-link" href="{{ url('/preview/client/inventory/opnames/count') }}">Hitung</a></td></tr>
-                <tr><td>2</td><td>OPN-002</td><td>03/12/2026</td><td>Gudang Cabang</td><td>18</td><td><span class="tag">Berlangsung</span></td><td><a class="text-link" href="{{ url('/preview/client/inventory/opnames/show') }}">Detail</a> | <a class="text-link" href="{{ url('/preview/client/inventory/opnames/count') }}">Hitung</a></td></tr>
-                <tr><td>3</td><td>OPN-003</td><td>05/12/2026</td><td>Gudang Utama</td><td>12</td><td><span class="tag">Draft</span></td><td><a class="text-link" href="{{ url('/preview/client/inventory/opnames/show') }}">Detail</a> | <a class="text-link" href="{{ url('/preview/client/inventory/opnames/count') }}">Hitung</a></td></tr>
+                @forelse ($opnames as $opname)
+                    @php
+                        $statusEnum = \App\Enums\StockOpnameStatus::tryFrom($opname->status);
+                    @endphp
+                    <tr>
+                        <td>{{ ($opnames->firstItem() ?? 1) + $loop->index }}</td>
+                        <td><code>{{ $opname->code }}</code></td>
+                        <td>{{ $opname->opname_date?->format('d/m/Y') }}</td>
+                        <td>{{ $opname->warehouse?->name }}</td>
+                        <td>{{ $opname->details_count }} barang</td>
+                        <td><span class="tag">{{ $statusEnum?->label() ?? ucfirst($opname->status) }}</span></td>
+                        <td>
+                            <a href="{{ route('client.inventory.opnames.show', $opname) }}" class="text-link">Detail</a>
+                            @if ($opname->status === 'draft')
+                                |
+                                <a href="{{ route('client.inventory.opnames.count', $opname) }}" class="text-link">Input Fisik</a>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="7">
+                            <x-empty-state
+                                title="Belum ada dokumen stock opname"
+                                description="Buat draf stock opname baru untuk mulai mencocokkan stok fisik pada gudang."
+                            />
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
+
+    <x-pagination :paginator="$opnames" />
 </section>
 @endsection

@@ -4,6 +4,8 @@ use App\Http\Controllers\Client\Inventory\OpeningStockController;
 use App\Http\Controllers\Client\Inventory\StockAdjustmentController;
 use App\Http\Controllers\Client\Inventory\StockBalanceController;
 use App\Http\Controllers\Client\Inventory\StockInController;
+use App\Http\Controllers\Client\Inventory\StockOpnameController;
+use App\Http\Controllers\Client\Inventory\StockOpnameDetailController;
 use App\Http\Controllers\Client\Inventory\StockOutController;
 use App\Http\Controllers\Client\Inventory\StockTransferController;
 use Illuminate\Support\Facades\Route;
@@ -35,3 +37,12 @@ Route::get('/adjustments', [StockAdjustmentController::class, 'index'])->name('a
 Route::get('/adjustments/create', [StockAdjustmentController::class, 'create'])->name('adjustments.create');
 Route::post('/adjustments', [StockAdjustmentController::class, 'store'])->name('adjustments.store');
 Route::get('/adjustments/{transaction}', [StockAdjustmentController::class, 'show'])->name('adjustments.show');
+
+Route::get('/opnames', [StockOpnameController::class, 'index'])->name('opnames.index');
+Route::get('/opnames/create', [StockOpnameController::class, 'create'])->name('opnames.create');
+Route::post('/opnames', [StockOpnameController::class, 'store'])->name('opnames.store');
+Route::get('/opnames/{opname}', [StockOpnameController::class, 'show'])->name('opnames.show');
+Route::get('/opnames/{opname}/count', [StockOpnameDetailController::class, 'edit'])->name('opnames.count');
+Route::put('/opnames/{opname}/details', [StockOpnameDetailController::class, 'update'])->name('opnames.details.update');
+Route::post('/opnames/{opname}/confirm', [StockOpnameController::class, 'confirm'])->name('opnames.confirm');
+Route::post('/opnames/{opname}/cancel', [StockOpnameController::class, 'cancel'])->name('opnames.cancel');
