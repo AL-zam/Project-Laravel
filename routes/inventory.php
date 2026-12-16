@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Client\Inventory\OpeningStockController;
 use App\Http\Controllers\Client\Inventory\StockBalanceController;
+use App\Http\Controllers\Client\Inventory\StockInController;
+use App\Http\Controllers\Client\Inventory\StockOutController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/balances', [StockBalanceController::class, 'index'])->name('balances.index');
@@ -11,3 +13,13 @@ Route::get('/balances/item/{item}', [StockBalanceController::class, 'byItem'])->
 Route::get('/opening', [OpeningStockController::class, 'index'])->name('opening.index');
 Route::get('/opening/create', [OpeningStockController::class, 'create'])->name('opening.create');
 Route::post('/opening', [OpeningStockController::class, 'store'])->name('opening.store');
+
+Route::get('/stock-in', [StockInController::class, 'index'])->name('stock-in.index');
+Route::get('/stock-in/create', [StockInController::class, 'create'])->name('stock-in.create');
+Route::post('/stock-in', [StockInController::class, 'store'])->name('stock-in.store');
+Route::get('/stock-in/{transaction}', [StockInController::class, 'show'])->name('stock-in.show');
+
+Route::get('/stock-out', [StockOutController::class, 'index'])->name('stock-out.index');
+Route::get('/stock-out/create', [StockOutController::class, 'create'])->name('stock-out.create');
+Route::post('/stock-out', [StockOutController::class, 'store'])->name('stock-out.store');
+Route::get('/stock-out/{transaction}', [StockOutController::class, 'show'])->name('stock-out.show');

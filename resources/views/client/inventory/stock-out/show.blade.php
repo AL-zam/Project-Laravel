@@ -8,63 +8,33 @@
     <div>
         <span class="eyebrow">INVENTARIS</span>
         <h1>Detail Barang Keluar</h1>
-        <p>Informasi lengkap transaksi barang keluar.</p>
+        <p>Referensi transaksi <code>{{ $transaction->reference_code }}</code></p>
     </div>
-
-    <a href="{{ url('/preview/client/inventory/stock-out') }}"
-       class="button button-secondary">
-        Kembali
-    </a>
+    <a href="{{ route('client.inventory.stock-out.index') }}" class="button button-secondary">Kembali</a>
 </div>
 
-<div class="notice">
-    Informasi berikut merupakan data contoh untuk pratinjau.
-</div>
+<x-flash-message />
 
 <section class="panel">
     <div class="panel-heading">
         <div>
             <h2>Informasi Transaksi</h2>
-            <p>Detail transaksi BK-001.</p>
+            <p>Riwayat transaksi bersifat permanen dan tidak dapat diubah.</p>
         </div>
-        <span class="tag">Selesai</span>
+        <span class="tag">Barang Keluar</span>
     </div>
 
     <div class="form-grid">
-        <div class="form-group">
-            <label>Kode Transaksi</label>
-            <p>BK-001</p>
-        </div>
-
-        <div class="form-group">
-            <label>Tanggal Keluar</label>
-            <p>02/12/2026</p>
-        </div>
-
-        <div class="form-group">
-            <label>Nama Barang</label>
-            <p>Laptop</p>
-        </div>
-
-        <div class="form-group">
-            <label>Jumlah Keluar</label>
-            <p>2 Unit</p>
-        </div>
-
-        <div class="form-group">
-            <label>Gudang Asal</label>
-            <p>Gudang Utama</p>
-        </div>
-
-        <div class="form-group">
-            <label>Tujuan Pengeluaran</label>
-            <p>Divisi Keuangan</p>
-        </div>
-
-        <div class="form-group">
-            <label>Keterangan</label>
-            <p>Pengeluaran untuk kebutuhan operasional.</p>
-        </div>
+        <div class="form-group"><label>Kode Referensi</label><p><code>{{ $transaction->reference_code }}</code></p></div>
+        <div class="form-group"><label>Tanggal Transaksi</label><p>{{ $transaction->occurred_at?->format('d/m/Y H:i') }}</p></div>
+        <div class="form-group"><label>Barang</label><p>{{ $transaction->item?->code }} — {{ $transaction->item?->name }}</p></div>
+        <div class="form-group"><label>Gudang Asal</label><p>{{ $transaction->warehouse?->code }} — {{ $transaction->warehouse?->name }}</p></div>
+        <div class="form-group"><label>Jumlah Keluar</label><p>-{{ number_format((float) $transaction->quantity, 2, ',', '.') }} {{ $transaction->item?->unit?->symbol ?? '' }}</p></div>
+        <div class="form-group"><label>Saldo Setelah Transaksi</label><p>{{ number_format((float) $transaction->balance_after, 2, ',', '.') }} {{ $transaction->item?->unit?->symbol ?? '' }}</p></div>
+        <div class="form-group"><label>Tujuan / Penerima</label><p>{{ $transaction->destination ?: '-' }}</p></div>
+        <div class="form-group"><label>Keperluan</label><p>{{ $transaction->purpose ?: '-' }}</p></div>
+        <div class="form-group"><label>Petugas</label><p>{{ $transaction->user?->name ?? '-' }}</p></div>
+        <div class="form-group"><label>Keterangan</label><p>{{ $transaction->note ?: '-' }}</p></div>
     </div>
 </section>
 @endsection

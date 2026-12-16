@@ -8,89 +8,126 @@
     <div>
         <span class="eyebrow">INVENTARIS</span>
         <h1>Tambah Barang Masuk</h1>
-        <p>Catat transaksi barang yang masuk ke gudang.</p>
+        <p>Catat transaksi barang yang masuk ke gudang tujuan.</p>
     </div>
-
-    <a href="{{ url('/preview/client/inventory/stock-in') }}"
-       class="button button-secondary">
-        Kembali
-    </a>
+    <a href="{{ route('client.inventory.stock-in.index') }}" class="button button-secondary">Kembali</a>
 </div>
 
-<div class="notice">
-    Formulir ini masih berupa pratinjau dan belum menyimpan data ke database.
-</div>
+<x-form-errors />
 
 <section class="panel">
     <div class="panel-heading">
         <div>
             <h2>Informasi Transaksi</h2>
-            <p>Lengkapi informasi barang masuk.</p>
+            <p>Lengkapi data barang masuk. Kode referensi akan dibuat otomatis oleh sistem.</p>
         </div>
     </div>
 
-    <form>
+    <form method="POST" action="{{ route('client.inventory.stock-in.store') }}">
+        @csrf
+        <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
+
         <div class="form-grid">
             <div class="form-group">
-                <label for="tanggal">Tanggal Masuk</label>
-                <input type="date" id="tanggal" name="tanggal" class="form-control">
+                <label for="occurred_at">Tanggal Masuk</label>
+                <input
+                    type="date"
+                    id="occurred_at"
+                    name="occurred_at"
+                    class="form-control"
+                    value="{{ old('occurred_at', now()->toDateString()) }}"
+                    required
+                >
+                @error('occurred_at') <small class="field-error">{{ $message }}</small> @enderror
             </div>
 
             <div class="form-group">
-                <label for="kode">Kode Transaksi</label>
-                <input type="text" id="kode" name="kode"
-                       class="form-control" value="BM-004" disabled>
-            </div>
-
-            <div class="form-group">
-                <label for="barang">Nama Barang</label>
-                <select id="barang" name="barang" class="form-control">
-                    <option value="">Pilih barang</option>
-                    <option value="BRG-001">Laptop</option>
-                    <option value="BRG-002">Mouse</option>
-                    <option value="BRG-003">Keyboard</option>
+                <label for="item_id">Nama Barang</label>
+                <select id="item_id" name="item_id" class="form-control" required>
+                    <option value="">Pilih barang aktif</option>
+                    @foreach ($items as $item)
+                        <option value="{{ $item->id }}" @selected((int) old('item_id') === $item->id)>
+                            {{ $item->code }} — {{ $item->name }} ({{ $item->unit?->symbol ?? $item->unit?->name ?? '-' }})
+                        </option>
+                    @endforeach
                 </select>
+                @error('item_id') <small class="field-error">{{ $message }}</small> @enderror
             </div>
 
             <div class="form-group">
-                <label for="jumlah">Jumlah Masuk</label>
-                <input type="number" id="jumlah" name="jumlah"
-                       class="form-control" min="1" placeholder="Masukkan jumlah">
-            </div>
-
-            <div class="form-group">
-                <label for="sumber">Sumber Barang</label>
-                <select id="sumber" name="sumber" class="form-control">
-                    <option value="">Pilih sumber</option>
-                    <option value="Pembelian">Pembelian</option>
-                    <option value="Retur">Retur</option>
-                    <option value="Transfer">Transfer</option>
-                    <option value="Lainnya">Lainnya</option>
+                <label for="warehouse_id">Gudang Tujuan</label>
+                <select id="warehouse_id" name="warehouse_id" class="form-control" required>
+                    <option value="">Pilih gudang aktif</option>
+                    @foreach ($warehouses as $warehouse)
+                        <option value="{{ $warehouse->id }}" @selected((int) old('warehouse_id') === $warehouse->id)>
+                            {{ $warehouse->code }} — {{ $warehouse->name }}
+                        </option>
+                    @endforeach
                 </select>
+                @error('warehouse_id') <small class="field-error">{{ $message }}</small> @enderror
             </div>
 
             <div class="form-group">
-                <label for="gudang">Gudang Tujuan</label>
-                <select id="gudang" name="gudang" class="form-control">
-                    <option value="">Pilih gudang</option>
-                    <option value="Gudang Utama">Gudang Utama</option>
-                    <option value="Gudang Cabang">Gudang Cabang</option>
-                </select>
+                <label for="quantity">Jumlah Masuk</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    class="form-control"
+                    min="0.01"
+                    step="0.01"
+                    value="{{ old('quantity') }}"
+                    placeholder="Contoh: 10"
+                    required
+                >
+                @error('quantity') <small class="field-error">{{ $message }}</small> @enderror
             </div>
 
             <div class="form-group">
-                <label for="keterangan">Keterangan</label>
-                <input type="text" id="keterangan" name="keterangan"
-                       class="form-control" placeholder="Keterangan tambahan">
+                <label for="source">Sumber Barang</label>
+                <input
+                    type="text"
+                    id="source"
+                    name="source"
+                    class="form-control"
+                    value="{{ old('source') }}"
+                    placeholder="Contoh: PT Sumber Makmur / Retur Cabang"
+                    required
+                >
+                @error('source') <small class="field-error">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="purpose">Jenis / Keperluan</label>
+                <input
+                    type="text"
+                    id="purpose"
+                    name="purpose"
+                    class="form-control"
+                    value="{{ old('purpose') }}"
+                    placeholder="Contoh: Pembelian stok bulanan"
+                    required
+                >
+                @error('purpose') <small class="field-error">{{ $message }}</small> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="note">Keterangan</label>
+                <input
+                    type="text"
+                    id="note"
+                    name="note"
+                    class="form-control"
+                    value="{{ old('note') }}"
+                    placeholder="Nomor surat jalan atau catatan tambahan"
+                >
+                @error('note') <small class="field-error">{{ $message }}</small> @enderror
             </div>
         </div>
 
         <div class="form-actions">
-            <a href="{{ url('/preview/client/inventory/stock-in') }}"
-               class="button button-secondary">Batal</a>
-            <button type="button" class="button button-primary" disabled>
-                Simpan Barang Masuk
-            </button>
+            <a href="{{ route('client.inventory.stock-in.index') }}" class="button button-secondary">Batal</a>
+            <button type="submit" class="button button-primary">Simpan Barang Masuk</button>
         </div>
     </form>
 </section>
