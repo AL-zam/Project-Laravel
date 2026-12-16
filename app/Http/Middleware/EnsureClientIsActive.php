@@ -31,8 +31,6 @@ class EnsureClientIsActive
                 ]);
         }
 
-        app(\App\Support\ClientContext::class)->setClient($client);
-
         return $next($request);
     }
 }

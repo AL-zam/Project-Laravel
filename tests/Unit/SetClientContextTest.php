@@ -25,7 +25,7 @@ class SetClientContextTest extends TestCase
         $request->setUserResolver(fn () => $user);
 
         $context = new ClientContext();
-        $middleware = new SetClientContext();
+        $middleware = new SetClientContext($context);
 
         $response = $middleware->handle(
             $request,
@@ -55,7 +55,7 @@ class SetClientContextTest extends TestCase
         $request->setUserResolver(fn () => $user);
 
         $context = new ClientContext();
-        $middleware = new SetClientContext();
+        $middleware = new SetClientContext($context);
         $exceptionThrown = false;
 
         try {

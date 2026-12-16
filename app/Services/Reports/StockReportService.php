@@ -21,9 +21,22 @@ class StockReportService
         }
 
         $query = DB::table('tb_stock_balances as sb')
-            ->join('tb_items as i', function ($join) { $join->on('i.id', '=', 'sb.item_id')->on('i.client_id', '=', 'sb.client_id'); })
-            ->join('tb_warehouses as w', function ($join) { $join->on('w.id', '=', 'sb.warehouse_id')->on('w.client_id', '=', 'sb.client_id'); })
-            ->leftJoin('tb_categories as c', function ($join) { $join->on('c.id', '=', 'i.category_id')->on('c.client_id', '=', 'sb.client_id'); })
+            ->join('tb_items as i', function ($join) {
+                $join->on('i.id', '=', 'sb.item_id')
+                    ->on('i.client_id', '=', 'sb.client_id');
+            })
+            ->join('tb_warehouses as w', function ($join) {
+                $join->on('w.id', '=', 'sb.warehouse_id')
+                    ->on('w.client_id', '=', 'sb.client_id');
+            })
+            ->leftJoin('tb_categories as c', function ($join) {
+                $join->on('c.id', '=', 'i.category_id')
+                    ->on('c.client_id', '=', 'sb.client_id');
+            })
+            ->leftJoin('tb_units as u', function ($join) {
+                $join->on('u.id', '=', 'i.unit_id')
+                    ->on('u.client_id', '=', 'sb.client_id');
+            })
             ->where('sb.client_id', $clientId)
             ->select(
                 'i.id as item_id',
@@ -31,6 +44,8 @@ class StockReportService
                 'i.name as item_name',
                 'i.min_stock',
                 'c.name as category_name',
+                'u.name as unit_name',
+                'u.symbol as unit_symbol',
                 'w.id as warehouse_id',
                 'w.code as warehouse_code',
                 'w.name as warehouse_name',
@@ -80,11 +95,10 @@ class StockReportService
         $rows = $this->baseQuery($filters)->get();
 
         return [
-            'total_items' => $rows->count(),
+            'total_items' => $rows->unique('item_id')->count(),
             'total_quantity' => $rows->sum('quantity'),
             'low_stock' => $rows->where('stock_status', 'Menipis')->count(),
             'out_of_stock' => $rows->where('stock_status', 'Habis')->count(),
         ];
     }
 }
-

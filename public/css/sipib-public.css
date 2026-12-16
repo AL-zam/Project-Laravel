@@ -73,3 +73,64 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:800px){.sp-container{width:min(100% - 36px,650px)}.sp-navbar{height:70px}.sp-menu-toggle{display:flex}.sp-nav-panel{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:#fff;border-bottom:1px solid #e7edf6;box-shadow:0 18px 30px rgba(30,59,103,.08);flex-direction:column;align-items:stretch;gap:17px}.sp-nav-panel.is-open{display:flex}.sp-nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0}.sp-nav-links a{padding:12px 4px;border-bottom:1px solid #f0f3f8}.sp-nav-actions{justify-content:flex-start;gap:20px;padding-top:3px}.sp-hero{padding:60px 0 58px}.sp-hero-grid{grid-template-columns:1fr;gap:35px}.sp-hero-copy{max-width:650px}.sp-hero h1{font-size:48px;max-width:600px}.sp-hero-lead{max-width:620px}.sp-hero-visual{max-width:570px;width:100%;margin:0 auto}.sp-trust-inner{flex-direction:column;align-items:flex-start}.sp-section{padding:68px 0}.sp-feature-grid{grid-template-columns:repeat(2,1fr)}.sp-process-grid{grid-template-columns:1fr;gap:30px}.sp-process-heading{max-width:620px}.sp-process-heading h2{max-width:530px}.sp-tenant-panel{grid-template-columns:1fr;gap:22px;padding:36px}.sp-tenant-diagram{max-width:480px;width:100%;margin:0 auto}.sp-footer-main{grid-template-columns:1.3fr .7fr .7fr;gap:24px}.sp-auth-section{padding:35px 0 55px}.sp-auth-card{grid-template-columns:.8fr 1.2fr}.sp-auth-aside{padding:27px}.sp-auth-aside-copy h1{font-size:29px}.sp-auth-form-panel{padding:36px 30px}.sp-register-card{grid-template-columns:.7fr 1.3fr}.sp-register-form-panel{padding:31px 28px}}
 @media(max-width:600px){.sp-container{width:calc(100% - 32px)}.sp-brand{min-width:unset}.sp-brand-copy strong{font-size:17px}.sp-brand-copy small{font-size:9px}.sp-hero{padding:48px 0 44px}.sp-hero h1{font-size:40px;letter-spacing:-1.8px}.sp-hero-lead{font-size:14px}.sp-hero-actions{align-items:stretch;flex-direction:column}.sp-hero-actions .sp-btn{width:100%}.sp-hero-visual{padding:12px 0 20px}.sp-dashboard-card{padding:16px;border-radius:17px;transform:none}.sp-float-card{padding:8px 10px}.sp-float-one{right:-4px;top:-3px}.sp-float-two{bottom:-3px;left:-3px}.sp-float-card small{font-size:7px}.sp-float-card b{font-size:9px}.sp-trust-inner>div{gap:11px}.sp-trust-inner b{font-size:9px}.sp-section-heading h2,.sp-process-heading h2{font-size:30px}.sp-feature-grid{grid-template-columns:1fr;gap:12px}.sp-feature-card{min-height:0;padding:20px}.sp-feature-card h3{margin-top:12px}.sp-process-item{gap:13px}.sp-tenant-panel{padding:29px 22px;border-radius:18px}.sp-tenant-copy h2{font-size:28px}.sp-client-nodes{gap:5px}.sp-client-nodes>div{padding:10px 5px}.sp-client-nodes b{font-size:9px}.sp-client-nodes small{font-size:7px}.sp-bottom-cta{padding:45px 0}.sp-bottom-cta-inner{align-items:stretch;flex-direction:column}.sp-bottom-cta h2{font-size:26px}.sp-footer{padding-top:38px}.sp-footer-main{grid-template-columns:1fr 1fr;gap:25px}.sp-footer-brand{grid-column:1/-1}.sp-footer-bottom{flex-direction:column;gap:7px;font-size:9px}.sp-auth-section{padding:25px 0 40px;min-height:0}.sp-auth-card,.sp-register-card{grid-template-columns:1fr;border-radius:17px}.sp-auth-aside{min-height:225px;padding:23px}.sp-auth-aside-copy{padding:26px 0 18px}.sp-auth-aside-copy h1{font-size:25px;max-width:390px}.sp-auth-aside-copy p{font-size:11px}.sp-auth-benefits{display:none}.sp-auth-aside-foot{font-size:8px}.sp-auth-form-panel,.sp-register-form-panel{padding:29px 23px}.sp-auth-form-head h2{font-size:26px}.sp-register-aside{min-height:230px}.sp-register-aside .sp-auth-aside-copy{padding:20px 0 10px}.sp-register-aside .sp-auth-aside-copy h1{font-size:25px}.sp-register-steps{display:none}.sp-form-two-cols{grid-template-columns:1fr;gap:9px}.sp-register-form{gap:8px}.sp-form-section-title{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Penyederhanaan tampilan halaman publik SIP-IB */
+.sp-hero {
+    background: #f7f8fa;
+}
+
+.sp-hero::before,
+.sp-visual-glow,
+.sp-float-card {
+    display: none !important;
+}
+
+.sp-eyebrow {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #52647c;
+    letter-spacing: .6px;
+    font-size: 11px;
+}
+
+.sp-eyebrow-dot {
+    display: none;
+}
+
+.sp-hero h1 span {
+    color: inherit;
+}
+
+.sp-btn-primary {
+    background: #2459a6;
+    box-shadow: none;
+    border-radius: 7px;
+}
+
+.sp-btn-primary:hover {
+    background: #194985;
+    box-shadow: none;
+}
+
+.sp-btn-light {
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+.sp-dashboard-card {
+    transform: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(30, 50, 80, .08);
+}
+
+.sp-feature-card {
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+.sp-feature-card:hover {
+    transform: none;
+    box-shadow: none;
+}

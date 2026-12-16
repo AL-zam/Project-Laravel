@@ -6,7 +6,6 @@ use App\Http\Controllers\Platform\DashboardController as PlatformDashboardContro
 use App\Http\Controllers\PublicSite\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PublicPageController::class, 'home'])->name('public.home');
 Route::redirect('/home', '/')->name('home');
 
 if (app()->environment(['local', 'testing'])) {

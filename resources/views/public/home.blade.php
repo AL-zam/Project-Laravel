@@ -7,18 +7,18 @@
 <section class="sp-hero">
     <div class="sp-container sp-hero-grid">
         <div class="sp-hero-copy">
-            <div class="sp-eyebrow"><span class="sp-eyebrow-dot"></span> SISTEM INVENTARIS BERBASIS WEB</div>
-            <h1>Kelola inventaris lebih <span>rapi dan terkontrol.</span></h1>
-            <p class="sp-hero-lead">SIP-IB membantu pencatatan barang, pemantauan stok per gudang, transaksi barang masuk dan keluar, hingga laporan inventaris dalam satu sistem.</p>
+            <p class="sp-eyebrow">SISTEM INFORMASI PENGELOLAAN INVENTARIS</p>
+            <h1>Kelola Barang dan Stok dalam Satu Sistem</h1>
+            <p class="sp-hero-lead">SIP-IB membantu pengelolaan data barang, stok gudang, transaksi masuk dan keluar, serta laporan inventaris. Setiap client memiliki data inventaris masing-masing.</p>
             <div class="sp-hero-actions">
-                <a href="{{ route('public.register') }}" class="sp-btn sp-btn-primary sp-btn-large">Daftarkan Client <span aria-hidden="true">→</span></a>
+                <a href="{{ route('public.register') }}" class="sp-btn sp-btn-primary sp-btn-large">Daftarkan Client</a>
                 <a href="#fitur" class="sp-btn sp-btn-light sp-btn-large">Jelajahi Fitur</a>
             </div>
             <div class="sp-hero-note"><span class="sp-check">✓</span> Satu aplikasi, data inventaris setiap client tetap terpisah.</div>
         </div>
 
         <div class="sp-hero-visual" aria-label="Ilustrasi tampilan dashboard SIP-IB">
-            <div class="sp-visual-glow"></div>
+
             <div class="sp-dashboard-card">
                 <div class="sp-mock-top">
                     <div class="sp-mock-brand"><span class="sp-mini-mark">SI</span><span><b>SIP-IB</b><small>Ruang Inventaris</small></span></div>
@@ -31,14 +31,14 @@
                 </div>
                 <div class="sp-mock-activity">
                     <div class="sp-mock-activity-head"><b>Aktivitas Persediaan</b><span>Contoh alur</span></div>
-                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-in">↓</span><span><b>Barang Masuk</b><small>Transaksi menambah stok</small></span><strong class="sp-text-green">IN</strong></div>
-                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-out">↑</span><span><b>Barang Keluar</b><small>Transaksi mengurangi stok</small></span><strong class="sp-text-orange">OUT</strong></div>
-                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-move">↔</span><span><b>Transfer Gudang</b><small>Perpindahan antar lokasi</small></span><strong class="sp-text-blue">MOVE</strong></div>
+                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-in">IN</span><span><b>Barang Masuk</b><small>Transaksi menambah stok</small></span><strong class="sp-text-green">IN</strong></div>
+                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-out">OUT</span><span><b>Barang Keluar</b><small>Transaksi mengurangi stok</small></span><strong class="sp-text-orange">OUT</strong></div>
+                    <div class="sp-activity-row"><span class="sp-activity-symbol activity-move">TRF</span><span><b>Transfer Gudang</b><small>Perpindahan antar lokasi</small></span><strong class="sp-text-blue">MOVE</strong></div>
                 </div>
                 <div class="sp-mock-bottom"><span><i></i> Data dipisahkan berdasarkan client</span><span>Ilustrasi UI</span></div>
             </div>
-            <div class="sp-float-card sp-float-one"><span class="sp-float-icon">✓</span><span><b>Histori tercatat</b><small>Pergerakan stok dapat ditelusuri</small></span></div>
-            <div class="sp-float-card sp-float-two"><span class="sp-float-icon sp-float-purple">⌂</span><span><b>Multi-gudang</b><small>Saldo per lokasi penyimpanan</small></span></div>
+
+
         </div>
     </div>
 </section>
@@ -74,7 +74,7 @@
             <span class="sp-kicker">CARA KERJA</span>
             <h2>Mulai dari registrasi, lanjutkan dengan pencatatan.</h2>
             <p>Alur ringkas penggunaan SIP-IB untuk client yang baru bergabung.</p>
-            <a href="{{ route('public.register') }}" class="sp-text-link">Mulai registrasi client <span>→</span></a>
+            <a href="{{ route('public.register') }}" class="sp-text-link">Mulai registrasi client </a>
         </div>
         <div class="sp-process-list">
             <article class="sp-process-item"><span class="sp-process-no">01</span><div><h3>Daftarkan client</h3><p>Isi informasi client dan buat akun Admin Client pertama.</p></div></article>
@@ -92,7 +92,7 @@
                 <span class="sp-kicker sp-kicker-light">ARSITEKTUR MULTI-CLIENT</span>
                 <h2>Satu platform. Setiap client memiliki ruang datanya sendiri.</h2>
                 <p>SIP-IB menggunakan pemisahan data berdasarkan <code>client_id</code>. Admin Client mengelola inventaris milik clientnya, sementara Admin Platform menangani administrasi client di tingkat aplikasi.</p>
-                <a href="{{ route('public.register') }}" class="sp-btn sp-btn-white">Daftarkan Client <span aria-hidden="true">→</span></a>
+                <a href="{{ route('public.register') }}" class="sp-btn sp-btn-white">Daftarkan Client</a>
             </div>
             <div class="sp-tenant-diagram">
                 <div class="sp-platform-node"><span>◎</span><div><b>Admin Platform</b><small>Administrasi client</small></div></div>
@@ -111,7 +111,7 @@
 <section class="sp-bottom-cta">
     <div class="sp-container sp-bottom-cta-inner">
         <div><span class="sp-kicker">MULAI MENGELOLA INVENTARIS</span><h2>Siapkan ruang inventaris untuk client Anda.</h2><p>Buat client dan akun Admin Client melalui halaman registrasi.</p></div>
-        <a href="{{ route('public.register') }}" class="sp-btn sp-btn-primary sp-btn-large">Register Sekarang <span aria-hidden="true">→</span></a>
+        <a href="{{ route('public.register') }}" class="sp-btn sp-btn-primary sp-btn-large">Register Sekarang</a>
     </div>
 </section>
 @endsection

@@ -9,7 +9,7 @@
 </head>
 <body class="sipib-body">
     <div class="app-shell">
-        @include('partials.sidebar-client')
+        @include('partials.sidebar-client', ['homeHref' => Route::has('preview.client') ? route('preview.client') : route('home')])
         <div class="app-main">
             @include('partials.navbar', ['roleLabel' => 'Admin Client'])
             <main class="page-content" id="main-content">

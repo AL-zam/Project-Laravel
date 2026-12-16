@@ -35,48 +35,25 @@ class PublicAuthController extends Controller
         ]);
 
         $user = User::query()
+            ->with('client')
             ->where('email', Str::lower($credentials['email']))
             ->first();
 
-        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+        if (! $this->canAuthenticate($user, $credentials['password'])) {
             return back()
-                ->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])
-                ->onlyInput('email');
-        }
-
-        $status = Str::lower(trim((string) $user->status));
-        if (! in_array($status, ['aktif', 'active'], true)) {
-            return back()
-                ->withErrors(['email' => 'Akun ini tidak aktif. Hubungi pengelola client.'])
-                ->onlyInput('email');
-        }
-
-        $role = Str::lower(trim((string) $user->role));
-        $role = str_replace(['_', '-'], ' ', $role);
-
-        if (! in_array($role, ['admin client', 'admin platform'], true)) {
-            return back()
-                ->withErrors(['email' => 'Peran akun tidak dikenali. Pastikan role tersimpan sebagai Admin Client atau Admin Platform.'])
+                ->withErrors(['email' => 'Email atau kata sandi tidak valid, atau akun sedang tidak aktif.'])
                 ->onlyInput('email');
         }
 
         Auth::login($user);
         $request->session()->regenerate();
 
-        $dashboardPath = $role === 'admin platform'
-            ? (string) config('sipib_public.dashboard_paths.platform', '')
-            : (string) config('sipib_public.dashboard_paths.client', '');
+        $targetRoute = $user->role === \App\Enums\UserRole::PLATFORM_ADMIN->value
+            ? 'platform.dashboard'
+            : 'client.dashboard';
 
-        if ($dashboardPath !== '' && $this->isRegisteredGetPath($dashboardPath)) {
-            return redirect()->intended($dashboardPath);
-        }
-
-        return redirect()->route('public.home')->with(
-            'status',
-            'Login berhasil sebagai ' . $user->role . '. Halaman dashboard internal belum dihubungkan pada konfigurasi proyek.'
-        );
+        return redirect()->route($targetRoute);
     }
-
     public function register(Request $request): RedirectResponse
     {
         $data = $request->validate([
@@ -106,7 +83,7 @@ class PublicAuthController extends Controller
                 $clientId = DB::table('tb_clients')->insertGetId([
                     'code' => $clientCode,
                     'name' => trim($data['client_name']),
-                    'address' => isset($data['address']) ? trim($data['address']) : null,
+                    'address' => trim((string) ($data['address'] ?? '')),
                     'contact' => trim($data['contact']),
                     'status' => 'Aktif',
                     'created_at' => now(),
@@ -136,9 +113,16 @@ class PublicAuthController extends Controller
                 ]);
         }
 
-        return redirect()->route('public.login')->with(
+        $user = User::query()
+            ->where('email', Str::lower(trim($data['email'])))
+            ->firstOrFail();
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->route('client.dashboard')->with(
             'status',
-            'Pendaftaran berhasil. Client dan akun Admin Client sudah dibuat. Silakan login.'
+            'Pendaftaran client dan akun Admin Client berhasil dibuat.'
         );
     }
 
@@ -148,7 +132,7 @@ class PublicAuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('public.home')->with('status', 'Anda berhasil keluar dari SIP-IB.');
+        return redirect()->route('public.login')->with('status', 'Anda berhasil keluar dari SIP-IB.');
     }
 
     private function isRegisteredGetPath(string $path): bool
@@ -164,5 +148,26 @@ class PublicAuthController extends Controller
         } catch (HttpExceptionInterface) {
             return false;
         }
+    }
+
+    private function canAuthenticate(?User $user, string $password): bool
+    {
+        if (! $user || ! Hash::check($password, $user->password)) {
+            return false;
+        }
+
+        if ($user->status !== 'Aktif') {
+            return false;
+        }
+
+        if ($user->role === \App\Enums\UserRole::PLATFORM_ADMIN->value) {
+            return $user->client_id === null;
+        }
+
+        if ($user->role === \App\Enums\UserRole::ADMIN_CLIENT->value) {
+            return $user->client !== null && $user->client->status === 'Aktif';
+        }
+
+        return false;
     }
 }
