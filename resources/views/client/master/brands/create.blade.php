@@ -1,20 +1,21 @@
-
 @extends('layouts.client')
+
 @section('title', 'Tambah Merek')
+
 @section('content')
 @include('client.master.partials.form', [
     'pageTitle' => 'Tambah Merek',
     'description' => 'Masukkan informasi merek barang.',
     'formTitle' => 'Informasi Merek',
-    'formDescription' => 'Lengkapi data merek berikut.',
-    'backUrl' => url('/preview/client/menu/merek'),
+    'formDescription' => 'Nama merek harus unik dalam client Anda.',
+    'action' => route('client.master.brands.store'),
+    'method' => 'POST',
+    'backUrl' => route('client.master.brands.index'),
     'submitLabel' => 'Simpan Merek',
     'values' => [],
     'fields' => [
-        ['name' => 'kode', 'label' => 'Kode Merek', 'placeholder' => 'MRK-004'],
-        ['name' => 'nama', 'label' => 'Nama Merek', 'placeholder' => 'Masukkan nama merek'],
-        ['name' => 'deskripsi', 'label' => 'Deskripsi', 'type' => 'textarea'],
-        ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => ['aktif' => 'Aktif', 'nonaktif' => 'Nonaktif']],
+        ['name' => 'name', 'label' => 'Nama Merek', 'placeholder' => 'Contoh: Logitech', 'required' => true],
+        ['name' => 'description', 'label' => 'Deskripsi', 'type' => 'textarea', 'placeholder' => 'Keterangan singkat (opsional)'],
     ],
 ])
 @endsection

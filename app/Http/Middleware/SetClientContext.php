@@ -12,8 +12,11 @@ class SetClientContext
     public function handle(
         Request $request,
         Closure $next,
-        ClientContext $context
+        ?ClientContext $context = null
     ): Response {
+        // Fallback ke container saat dijalankan dari pipeline HTTP Laravel,
+        // sambil tetap kompatibel dengan unit test yang mengoper $context secara langsung.
+        $context ??= app(ClientContext::class);
         $context->setUser($request->user());
 
         try {

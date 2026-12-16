@@ -1,25 +1,24 @@
-
 @extends('layouts.client')
+
 @section('title', 'Edit Merek')
+
 @section('content')
 @include('client.master.partials.form', [
     'pageTitle' => 'Edit Merek',
     'description' => 'Perbarui informasi merek barang.',
     'formTitle' => 'Informasi Merek',
     'formDescription' => 'Ubah data merek berikut.',
-    'backUrl' => url('/preview/client/menu/merek'),
+    'action' => route('client.master.brands.update', $brand),
+    'method' => 'PUT',
+    'backUrl' => route('client.master.brands.index'),
     'submitLabel' => 'Simpan Perubahan',
     'values' => [
-        'kode' => 'MRK-001',
-        'nama' => 'Logitech',
-        'deskripsi' => 'Perangkat komputer.',
-        'status' => 'aktif',
+        'name' => $brand->name,
+        'description' => $brand->description,
     ],
     'fields' => [
-        ['name' => 'kode', 'label' => 'Kode Merek'],
-        ['name' => 'nama', 'label' => 'Nama Merek'],
-        ['name' => 'deskripsi', 'label' => 'Deskripsi', 'type' => 'textarea'],
-        ['name' => 'status', 'label' => 'Status', 'type' => 'select', 'options' => ['aktif' => 'Aktif', 'nonaktif' => 'Nonaktif']],
+        ['name' => 'name', 'label' => 'Nama Merek', 'required' => true],
+        ['name' => 'description', 'label' => 'Deskripsi', 'type' => 'textarea'],
     ],
 ])
 @endsection

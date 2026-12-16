@@ -27,7 +27,7 @@
 @endphp
 
 <aside class="sidebar" id="sidebar" aria-label="Navigasi Admin Client">
-    <a class="brand" href="{{ $homeHref }}">
+    <a class="brand" href="{{ route('home') }}">
         <span class="brand-square">SI</span>
         <span><strong>SIP-IB</strong><small>Inventaris Multi-Client</small></span>
     </a>

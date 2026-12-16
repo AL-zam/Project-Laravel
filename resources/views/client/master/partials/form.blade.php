@@ -1,4 +1,3 @@
-
 <div class="page-heading">
     <div>
         <span class="eyebrow">MASTER DATA</span>
@@ -9,9 +8,7 @@
     <a href="{{ $backUrl }}" class="button button-quiet">Kembali</a>
 </div>
 
-<div class="notice">
-    Form ini masih berupa tampilan preview dan belum terhubung ke database.
-</div>
+<x-form-errors />
 
 <section class="panel">
     <div class="panel-heading">
@@ -21,51 +18,74 @@
         </div>
     </div>
 
-    <form onsubmit="return false;">
+    <form method="POST" action="{{ $action ?? '#' }}">
+        @csrf
+        @if (isset($method) && strtoupper($method) !== 'POST')
+            @method($method)
+        @endif
+
         <div class="form-grid" style="padding: 20px;">
             @foreach ($fields as $field)
                 @php
-                    $value = old($field['name'], $values[$field['name']] ?? '');
+                    $name = $field['name'];
+                    $type = $field['type'] ?? 'text';
+                    $value = old($name, $values[$name] ?? '');
                 @endphp
 
                 <div class="form-group">
-                    <label for="{{ $field['name'] }}">
+                    <label for="{{ $name }}">
                         {{ $field['label'] }}
+                        @if (! empty($field['required']))
+                            <span class="text-rose-600">*</span>
+                        @endif
                     </label>
 
-                    @if (($field['type'] ?? 'text') === 'textarea')
+                    @if ($type === 'textarea')
                         <textarea
-                            id="{{ $field['name'] }}"
+                            id="{{ $name }}"
+                            name="{{ $name }}"
                             rows="4"
                             class="form-control"
                             placeholder="{{ $field['placeholder'] ?? '' }}"
+                            @required(! empty($field['required']))
                         >{{ $value }}</textarea>
-
-                    @elseif (($field['type'] ?? 'text') === 'select')
-                        <select id="{{ $field['name'] }}" class="form-control">
+                    @elseif ($type === 'select')
+                        <select
+                            id="{{ $name }}"
+                            name="{{ $name }}"
+                            class="form-control"
+                            @required(! empty($field['required']))
+                        >
                             <option value="">Pilih {{ strtolower($field['label']) }}</option>
                             @foreach ($field['options'] as $key => $label)
-                                <option value="{{ $key }}" @selected($value == $key)>
+                                <option value="{{ $key }}" @selected((string) $value === (string) $key)>
                                     {{ $label }}
                                 </option>
                             @endforeach
                         </select>
-
                     @else
                         <input
-                            id="{{ $field['name'] }}"
-                            type="text"
+                            id="{{ $name }}"
+                            name="{{ $name }}"
+                            type="{{ $type }}"
                             class="form-control"
                             value="{{ $value }}"
                             placeholder="{{ $field['placeholder'] ?? '' }}"
+                            @if (isset($field['step'])) step="{{ $field['step'] }}" @endif
+                            @if (isset($field['min'])) min="{{ $field['min'] }}" @endif
+                            @required(! empty($field['required']))
                         >
                     @endif
+
+                    @error($name)
+                        <small class="form-error">{{ $message }}</small>
+                    @enderror
                 </div>
             @endforeach
         </div>
 
         <div class="form-actions" style="padding: 0 20px 20px;">
-            <button type="button" class="button button-primary">
+            <button type="submit" class="button button-primary">
                 {{ $submitLabel }}
             </button>
 
