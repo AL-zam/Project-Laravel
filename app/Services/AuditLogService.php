@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AuditLog;
+use App\Models\Client;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,10 +17,12 @@ class AuditLogService
         ?array $oldValue = null,
         ?array $newValue = null
     ): AuditLog {
-        $clientId = $entity->getAttribute('client_id')
-            ?? $user?->client_id;
+        // Saat Admin Platform mengubah data Client, catat client_id dari Client yang terdampak.
+        $clientId = $entity instanceof Client
+            ? $entity->getKey()
+            : ($entity->getAttribute('client_id') ?? $user?->client_id);
 
-        $log = new AuditLog();
+        $log = new AuditLog;
 
         $log->forceFill([
             'client_id' => $clientId,
