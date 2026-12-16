@@ -3,9 +3,11 @@
 
 use App\Http\Controllers\Client\DashboardController as ClientDashboardController;
 use App\Http\Controllers\Platform\DashboardController as PlatformDashboardController;
+use App\Http\Controllers\PublicSite\PublicPageController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', [PublicPageController::class, 'home'])->name('public.home');
+Route::redirect('/home', '/')->name('home');
 
 if (app()->environment(['local', 'testing'])) {
     Route::prefix('preview')->name('preview.')->group(function (): void {
@@ -150,3 +152,7 @@ if (app()->environment(['local', 'testing'])) {
         })->where('key', '[a-z0-9-]+')->name('client.module');
     });
 }
+
+require __DIR__.'/auth.php';
+require __DIR__.'/platform.php';
+require __DIR__.'/client.php';
