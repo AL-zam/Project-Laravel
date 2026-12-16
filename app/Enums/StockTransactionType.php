@@ -22,4 +22,20 @@ enum StockTransactionType: string
             self::ADJUSTMENT => 'Penyesuaian Stok',
         };
     }
+    
+    public function prefix(): string
+    {
+        return match ($this) {
+            self::OPENING => 'OPEN',
+            self::IN => 'IN',
+            self::OUT => 'OUT',
+            self::TRANSFER_OUT, self::TRANSFER_IN => 'TRF',
+            self::ADJUSTMENT => 'ADJ',
+        };
+    }
+
+    public function isOutgoing(): bool
+    {
+        return in_array($this, [self::OUT, self::TRANSFER_OUT], true);
+    }
 }

@@ -58,5 +58,7 @@ Route::prefix('client')
             Route::get('/warehouses/{warehouse}/edit', [WarehouseController::class, 'edit'])->name('warehouses.edit');
             Route::put('/warehouses/{warehouse}', [WarehouseController::class, 'update'])->name('warehouses.update');
             Route::patch('/warehouses/{warehouse}/status', [WarehouseController::class, 'toggleStatus'])->name('warehouses.status');
+
+            require __DIR__.'/inventory.php';
         });
     });
