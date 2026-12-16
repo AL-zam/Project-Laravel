@@ -1,29 +1,9 @@
+{{-- Sidebar otomatis memakai route permanen client.* jika sudah terdaftar, dan fallback ke preview.* jika belum. --}}
 @php
-    $defaultMenus = [
-        [
-            'heading' => 'MASTER DATA',
-            'items' => [
-                ['key' => 'barang', 'initial' => 'BR', 'label' => 'Data Barang'],
-                ['key' => 'kategori', 'initial' => 'KT', 'label' => 'Data Kategori'],
-                ['key' => 'satuan', 'initial' => 'ST', 'label' => 'Data Satuan'],
-                ['key' => 'merek', 'initial' => 'MR', 'label' => 'Data Merek'],
-            ],
-        ],
-        [
-            'heading' => 'INVENTORY',
-            'items' => [
-                ['key' => 'gudang', 'initial' => 'GD', 'label' => 'Gudang'],
-                ['key' => 'barang-masuk', 'initial' => 'BM', 'label' => 'Barang Masuk'],
-                ['key' => 'barang-keluar', 'initial' => 'BK', 'label' => 'Barang Keluar'],
-            ],
-        ],
-    ];
-
-    $menus = config('sipib.client_menus');
-
-    if (empty($menus)) {
-        $menus = $defaultMenus;
-    }
+    $menus = config('sipib.client_menus', []);
+    $dashboardHref = \Illuminate\Support\Facades\Route::has('client.dashboard')
+        ? route('client.dashboard')
+        : route('preview.client');
 @endphp
 
 <aside class="sidebar" id="sidebar" aria-label="Navigasi Admin Client">
@@ -35,8 +15,8 @@
     <div class="sidebar-role">AREA CLIENT</div>
 
     <nav class="sidebar-nav" aria-label="Menu client">
-        <a class="nav-link {{ request()->routeIs('preview.client') ? 'is-active' : '' }}"
-           href="{{ route('preview.client') }}">
+        <a class="nav-link {{ request()->routeIs('client.dashboard', 'preview.client') ? 'is-active' : '' }}"
+           href="{{ $dashboardHref }}">
             <span class="nav-initial">DB</span> Dashboard
         </a>
 
@@ -44,8 +24,17 @@
             <div class="nav-section">{{ $section['heading'] }}</div>
 
             @foreach ($section['items'] as $item)
-                <a class="nav-link {{ request()->route('key') === $item['key'] ? 'is-active' : '' }}"
-                   href="{{ route('preview.client.module', ['key' => $item['key']]) }}">
+                @php
+                    $targetRoute = $item['route'] ?? null;
+                    $hasPermanent = $targetRoute && \Illuminate\Support\Facades\Route::has($targetRoute);
+                    $href = $hasPermanent
+                        ? route($targetRoute)
+                        : route('preview.client.module', ['key' => $item['key']]);
+                    $isActive = $hasPermanent
+                        ? request()->routeIs($item['active_pattern'] ?? $targetRoute)
+                        : request()->route('key') === $item['key'];
+                @endphp
+                <a class="nav-link {{ $isActive ? 'is-active' : '' }}" href="{{ $href }}">
                     <span class="nav-initial">{{ $item['initial'] }}</span>
                     <span>{{ $item['label'] }}</span>
                 </a>
@@ -53,5 +42,5 @@
         @endforeach
     </nav>
 
-    <div class="sidebar-bottom">Preview lokal · Data belum terhubung</div>
+    <div class="sidebar-bottom">SIP-IB · Multi-Tenant</div>
 </aside>

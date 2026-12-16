@@ -1,7 +1,9 @@
 <?php
 
 use App\Enums\UserRole;
+use App\Http\Controllers\Client\AccountController;
 use App\Http\Controllers\Client\DashboardController;
+use App\Http\Controllers\Client\Inventory\WarehouseController;
 use App\Http\Controllers\Client\Master\BrandController;
 use App\Http\Controllers\Client\Master\CategoryController;
 use App\Http\Controllers\Client\Master\ItemController;
@@ -13,6 +15,9 @@ Route::prefix('client')
     ->middleware(['auth', 'user.active', 'client.active', 'role:'.UserRole::ADMIN_CLIENT->value, 'client.context'])
     ->group(function (): void {
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        Route::get('/account', [AccountController::class, 'edit'])->name('account.edit');
+        Route::put('/account', [AccountController::class, 'update'])->name('account.update');
 
         Route::prefix('master')->name('master.')->group(function (): void {
             Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
@@ -43,5 +48,15 @@ Route::prefix('client')
             Route::get('/items/{item}/edit', [ItemController::class, 'edit'])->name('items.edit');
             Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
             Route::patch('/items/{item}/status', [ItemController::class, 'toggleStatus'])->name('items.status');
+        });
+
+        Route::prefix('inventory')->name('inventory.')->group(function (): void {
+            Route::get('/warehouses', [WarehouseController::class, 'index'])->name('warehouses.index');
+            Route::get('/warehouses/create', [WarehouseController::class, 'create'])->name('warehouses.create');
+            Route::post('/warehouses', [WarehouseController::class, 'store'])->name('warehouses.store');
+            Route::get('/warehouses/{warehouse}', [WarehouseController::class, 'show'])->name('warehouses.show');
+            Route::get('/warehouses/{warehouse}/edit', [WarehouseController::class, 'edit'])->name('warehouses.edit');
+            Route::put('/warehouses/{warehouse}', [WarehouseController::class, 'update'])->name('warehouses.update');
+            Route::patch('/warehouses/{warehouse}/status', [WarehouseController::class, 'toggleStatus'])->name('warehouses.status');
         });
     });
