@@ -1,9 +1,11 @@
 <?php
 
 use App\Http\Controllers\Client\Inventory\OpeningStockController;
+use App\Http\Controllers\Client\Inventory\StockAdjustmentController;
 use App\Http\Controllers\Client\Inventory\StockBalanceController;
 use App\Http\Controllers\Client\Inventory\StockInController;
 use App\Http\Controllers\Client\Inventory\StockOutController;
+use App\Http\Controllers\Client\Inventory\StockTransferController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/balances', [StockBalanceController::class, 'index'])->name('balances.index');
@@ -23,3 +25,13 @@ Route::get('/stock-out', [StockOutController::class, 'index'])->name('stock-out.
 Route::get('/stock-out/create', [StockOutController::class, 'create'])->name('stock-out.create');
 Route::post('/stock-out', [StockOutController::class, 'store'])->name('stock-out.store');
 Route::get('/stock-out/{transaction}', [StockOutController::class, 'show'])->name('stock-out.show');
+
+Route::get('/transfers', [StockTransferController::class, 'index'])->name('transfers.index');
+Route::get('/transfers/create', [StockTransferController::class, 'create'])->name('transfers.create');
+Route::post('/transfers', [StockTransferController::class, 'store'])->name('transfers.store');
+Route::get('/transfers/{transaction}', [StockTransferController::class, 'show'])->name('transfers.show');
+
+Route::get('/adjustments', [StockAdjustmentController::class, 'index'])->name('adjustments.index');
+Route::get('/adjustments/create', [StockAdjustmentController::class, 'create'])->name('adjustments.create');
+Route::post('/adjustments', [StockAdjustmentController::class, 'store'])->name('adjustments.store');
+Route::get('/adjustments/{transaction}', [StockAdjustmentController::class, 'show'])->name('adjustments.show');
