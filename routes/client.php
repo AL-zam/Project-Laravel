@@ -4,6 +4,7 @@ use App\Enums\UserRole;
 use App\Http\Controllers\Client\DashboardController;
 use App\Http\Controllers\Client\Master\BrandController;
 use App\Http\Controllers\Client\Master\CategoryController;
+use App\Http\Controllers\Client\Master\ItemController;
 use App\Http\Controllers\Client\Master\UnitController;
 use Illuminate\Support\Facades\Route;
 
@@ -34,5 +35,13 @@ Route::prefix('client')
             Route::get('/brands/{brand}/edit', [BrandController::class, 'edit'])->name('brands.edit');
             Route::put('/brands/{brand}', [BrandController::class, 'update'])->name('brands.update');
             Route::patch('/brands/{brand}/status', [BrandController::class, 'toggleStatus'])->name('brands.status');
+
+            Route::get('/items', [ItemController::class, 'index'])->name('items.index');
+            Route::get('/items/create', [ItemController::class, 'create'])->name('items.create');
+            Route::post('/items', [ItemController::class, 'store'])->name('items.store');
+            Route::get('/items/{item}', [ItemController::class, 'show'])->name('items.show');
+            Route::get('/items/{item}/edit', [ItemController::class, 'edit'])->name('items.edit');
+            Route::put('/items/{item}', [ItemController::class, 'update'])->name('items.update');
+            Route::patch('/items/{item}/status', [ItemController::class, 'toggleStatus'])->name('items.status');
         });
     });

@@ -1,74 +1,26 @@
-
 @extends('layouts.client')
 
 @section('title', 'Tambah Barang')
 
 @section('content')
-<div class="page-heading">
-    <div>
-        <span class="eyebrow">MASTER DATA</span>
-        <h1>Tambah Barang</h1>
-        <p>Masukkan informasi barang yang akan dicatat.</p>
-    </div>
-
-    <a href="{{ url('/preview/client/menu/barang') }}" class="button button-quiet">
-        Kembali
-    </a>
-</div>
-
-<div class="notice">
-    Form ini masih berupa tampilan awal dan belum menyimpan data ke database.
-</div>
-
-<section class="panel">
-    <div class="panel-heading">
-        <div>
-            <h2>Informasi Barang</h2>
-            <p>Lengkapi data barang berikut.</p>
-        </div>
-    </div>
-
-    <form>
-        <div style="display: grid; gap: 18px; padding: 20px;">
-            <div>
-                <label for="kode">Kode Barang</label>
-                <input id="kode" type="text" placeholder="Contoh: BRG-004" class="form-control">
-            </div>
-
-            <div>
-                <label for="nama">Nama Barang</label>
-                <input id="nama" type="text" placeholder="Masukkan nama barang" class="form-control">
-            </div>
-
-            <div>
-                <label for="kategori">Kategori</label>
-                <input id="kategori" type="text" placeholder="Contoh: Elektronik" class="form-control">
-            </div>
-
-            <div>
-                <label for="satuan">Satuan</label>
-                <input id="satuan" type="text" placeholder="Contoh: Unit" class="form-control">
-            </div>
-
-            <div>
-                <label for="status">Status</label>
-                <select id="status" class="form-control">
-                    <option value="">Pilih status</option>
-                    <option value="aktif">Aktif</option>
-                    <option value="nonaktif">Nonaktif</option>
-                </select>
-            </div>
-
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button type="button" class="button button-primary">
-                    Simpan Barang
-                </button>
-
-                <a href="{{ url('/preview/client/menu/barang') }}" class="button button-quiet">
-                    Batal
-                </a>
-            </div>
-        </div>
-    </form>
-</section>
+@include('client.master.partials.form', [
+    'pageTitle' => 'Tambah Barang',
+    'description' => 'Tambahkan data barang baru untuk inventaris client Anda.',
+    'formTitle' => 'Informasi Barang',
+    'formDescription' => 'Kode barang harus unik dalam client Anda.',
+    'action' => route('client.master.items.store'),
+    'method' => 'POST',
+    'backUrl' => route('client.master.items.index'),
+    'submitLabel' => 'Simpan Barang',
+    'values' => ['min_stock' => 0],
+    'fields' => [
+        ['name' => 'code', 'label' => 'Kode Barang', 'placeholder' => 'Contoh: BRG-001', 'required' => true],
+        ['name' => 'name', 'label' => 'Nama Barang', 'placeholder' => 'Contoh: Mouse Wireless', 'required' => true],
+        ['name' => 'category_id', 'label' => 'Kategori', 'type' => 'select', 'options' => $categories ?? [], 'required' => true],
+        ['name' => 'brand_id', 'label' => 'Merek', 'type' => 'select', 'options' => $brands ?? [], 'required' => true],
+        ['name' => 'unit_id', 'label' => 'Satuan', 'type' => 'select', 'options' => $units ?? [], 'required' => true],
+        ['name' => 'min_stock', 'label' => 'Stok Minimum', 'type' => 'number', 'step' => '0.01', 'min' => '0', 'required' => true],
+        ['name' => 'description', 'label' => 'Deskripsi', 'type' => 'textarea', 'placeholder' => 'Keterangan tambahan (opsional)'],
+    ],
+])
 @endsection
